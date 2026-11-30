@@ -1,0 +1,34 @@
+# Normalize line endings — Godot uses LF everywhere
+* text=auto eol=lf
+
+# Godot text assets
+*.gd       text eol=lf
+*.gd.uid   text eol=lf
+*.tscn     text eol=lf
+*.tres     text eol=lf
+*.godot    text eol=lf
+*.cfg      text eol=lf
+*.import   text eol=lf
+*.uid      text eol=lf
+*.svg      text eol=lf
+*.md       text eol=lf
+*.json     text eol=lf
+
+# Binary assets
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.webp     binary
+*.exr      binary
+*.hdr      binary
+*.wav      binary
+*.ogg      binary
+*.mp3      binary
+*.glb      binary
+*.gltf     binary
+*.bin      binary
+*.fbx      binary
+*.blend    binary
+*.obj      binary
+*.mtl      binary
+*.zip      binary
