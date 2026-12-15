@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://sq3klkjt754v"]
 
 [ext_resource type="Script" uid="uid://bjyorf8wsove1" path="res://scripts/level_anchor.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://0dgq4xnu7h64" path="res://scripts/plane_framer.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://cs5n11uwtkhj3" path="res://scripts/player_movement.gd" id="3_h2yge"]
+[ext_resource type="Curve" path="res://resources/movement/player_acceleration.tres" id="4_lquwl"]
 
 [sub_resource type="Curve3D" id="Curve3D_spline"]
 _data = {
@@ -30,7 +33,7 @@ shading_mode = 0
 albedo_color = Color(0, 1, 0, 0.25)
 
 [sub_resource type="QuadMesh" id="QuadMesh_ig7tw"]
-size = Vector2(16, 9)
+size = Vector2(24.554464, 13.811886)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
 shading_mode = 0
@@ -68,6 +71,9 @@ mesh = SubResource("BoxMesh_7mycd")
 
 [node name="PlaneRig" type="Node3D" parent="." unique_id=420886919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+script = ExtResource("2_0xm2m")
+margin_horizontal = 0.05
+margin_vertical = 0.05
 
 [node name="GameplayPlane" type="MeshInstance3D" parent="PlaneRig" unique_id=756735417]
 material_override = SubResource("StandardMaterial3D_7dm0k")
@@ -76,6 +82,8 @@ mesh = SubResource("QuadMesh_ig7tw")
 [node name="Player" type="MeshInstance3D" parent="PlaneRig" unique_id=353624008]
 material_override = SubResource("StandardMaterial3D_0xm2m")
 mesh = SubResource("BoxMesh_h2yge")
+script = ExtResource("3_h2yge")
+acceleration_curve = ExtResource("4_lquwl")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=528750158]
 current = true
