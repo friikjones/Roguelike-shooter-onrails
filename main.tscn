@@ -83,7 +83,13 @@ mesh = SubResource("QuadMesh_ig7tw")
 material_override = SubResource("StandardMaterial3D_0xm2m")
 mesh = SubResource("BoxMesh_h2yge")
 script = ExtResource("3_h2yge")
+max_speed = 25.0
+acceleration_time = 0.15000000000000002
 acceleration_curve = ExtResource("4_lquwl")
+steering_acceleration = 300.0
+drag = 3.3
+stop_speed = 0.5
+release_grace = 0.0
 
 [node name="Camera" type="Camera3D" parent="." unique_id=528750158]
 current = true
