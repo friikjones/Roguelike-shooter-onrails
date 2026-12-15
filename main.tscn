@@ -1,8 +1,81 @@
 [gd_scene format=3 uid="uid://sq3klkjt754v"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+[ext_resource type="Script" uid="uid://bjyorf8wsove1" path="res://scripts/level_anchor.gd" id="1_ig7tw"]
 
-[node name="main" type="Node3D" unique_id=1668243256]
+[sub_resource type="Curve3D" id="Curve3D_spline"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, -12, 0, 0, 0, 0, 0, 12, 0, 0, -12, 10, 0, -40, 0, 0, 12, 0, 0, -12, -10, 0, -80, 0, 0, 12, 0, 0, 0, 0, 0, -120),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
 
-[node name="Cube" type="MeshInstance3D" parent="." unique_id=1424038059]
-mesh = SubResource("BoxMesh_7dm0k")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7mycd"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7dm0k"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0, 1, 0, 0.25)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ig7tw"]
+size = Vector2(16, 9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+shading_mode = 0
+albedo_color = Color(0.6, 0.2, 0.8, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
+
+[node name="main" type="Node3D" unique_id=1534747315]
+
+[node name="Spline" type="Path3D" parent="." unique_id=1530008407]
+transform = Transform3D(0.99993294, 0, 0.011580904, 0, 1, 0, -0.011580904, 0, 0.99993294, 0, 0, -10)
+curve = SubResource("Curve3D_spline")
+debug_custom_color = Color(0.2, 0.5, 1, 1)
+script = ExtResource("1_ig7tw")
+
+[node name="CubeA_Follow" type="PathFollow3D" parent="Spline" unique_id=1251814608]
+transform = Transform3D(0.9575392, 0, -0.28830314, 0, 1, 0, 0.28830314, 0, 0.9575392, 7.9797287, 0, -28.795507)
+progress = 30.0
+loop = false
+
+[node name="CubeA" type="MeshInstance3D" parent="Spline/CubeA_Follow" unique_id=951858559]
+material_override = SubResource("StandardMaterial3D_h2yge")
+mesh = SubResource("BoxMesh_1bvp3")
+
+[node name="CubeB_Follow" type="PathFollow3D" parent="Spline" unique_id=74359103]
+transform = Transform3D(0.8263228, 0, 0.56319654, 0, 1, 0, -0.56319654, 0, 0.8263228, -0.087414026, 0, -67.075806)
+progress = 70.0
+h_offset = 4.0
+loop = false
+
+[node name="CubeB" type="MeshInstance3D" parent="Spline/CubeB_Follow" unique_id=1724966214]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -4.1027184, 0, 0.22337723)
+material_override = SubResource("StandardMaterial3D_lquwl")
+mesh = SubResource("BoxMesh_7mycd")
+
+[node name="PlaneRig" type="Node3D" parent="." unique_id=420886919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="GameplayPlane" type="MeshInstance3D" parent="PlaneRig" unique_id=756735417]
+material_override = SubResource("StandardMaterial3D_7dm0k")
+mesh = SubResource("QuadMesh_ig7tw")
+
+[node name="Player" type="MeshInstance3D" parent="PlaneRig" unique_id=353624008]
+material_override = SubResource("StandardMaterial3D_0xm2m")
+mesh = SubResource("BoxMesh_h2yge")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=528750158]
+current = true
