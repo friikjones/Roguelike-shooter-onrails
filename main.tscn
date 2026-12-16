@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://0dgq4xnu7h64" path="res://scripts/plane_framer.gd" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://cs5n11uwtkhj3" path="res://scripts/player_movement.gd" id="3_h2yge"]
 [ext_resource type="Curve" path="res://resources/movement/player_acceleration.tres" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://bo5afb5rdhgue" path="res://scripts/level_manager.gd" id="5_lquwl"]
+[ext_resource type="PackedScene" path="res://chunks/chunk_straight.tscn" id="6_272bh"]
+[ext_resource type="PackedScene" path="res://chunks/chunk_curve.tscn" id="7_5vw27"]
 
 [sub_resource type="Curve3D" id="Curve3D_spline"]
 _data = {
@@ -59,7 +62,7 @@ material_override = SubResource("StandardMaterial3D_h2yge")
 mesh = SubResource("BoxMesh_1bvp3")
 
 [node name="CubeB_Follow" type="PathFollow3D" parent="Spline" unique_id=74359103]
-transform = Transform3D(0.8263228, 0, 0.56319654, 0, 1, 0, -0.56319654, 0, 0.8263228, -0.087414026, 0, -67.075806)
+transform = Transform3D(0.8263228, 0, 0.5631965, 0, 1, 0, -0.5631965, 0, 0.8263228, -0.087414026, 0, -67.075806)
 progress = 70.0
 h_offset = 4.0
 loop = false
@@ -93,3 +96,7 @@ release_grace = 0.0
 
 [node name="Camera" type="Camera3D" parent="." unique_id=528750158]
 current = true
+
+[node name="LevelManager" type="Node" parent="." unique_id=1145340154]
+script = ExtResource("5_lquwl")
+chunks = Array[PackedScene]([ExtResource("6_272bh"), ExtResource("7_5vw27")])
